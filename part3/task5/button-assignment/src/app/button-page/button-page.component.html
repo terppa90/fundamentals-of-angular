@@ -1,0 +1,22 @@
+<div style="margin: 1em;">
+    <h2>Click the button to change color</h2>
+    
+    <button [style.backgroundColor]="getButtonColor()" (click)="toggleColorAndMessage()">Change color</button>
+    <p *ngIf="isOn">{{buttonMessage}}</p>
+    
+    <div style="margin-top: 1em;">
+        <input *ngIf="isOn" [(ngModel)]="inputText" placeholder="Type something..." />
+        <p>{{inputText}}</p>
+    </div>
+</div>
+
+<!-- Event Binding (click) laukaisee toggleColorAndMessage()-metodin. 
+Tämä muuttaa datan tilaa (isOn = !isOn) -->
+
+<!-- Property Binding [style.backgroundColor] reagoi datan muutokseen 
+ja vaihtaa napin väriä -->
+
+<!-- *ngIf poistaa tai lisää HTML-elementin sen mukaan, 
+onko muuttuja true vai false -->
+
+<!-- Two-way Binding [(ngModel)] on yhdistelmä Property Bindingia ja Event Bindingia -->
