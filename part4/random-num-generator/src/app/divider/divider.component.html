@@ -1,0 +1,18 @@
+<div>
+    <h3>Jakaja-komponentti</h3>
+    <p>Jaettava luku: {{ numberToDivide }}</p>
+
+    <label>Valitse jakaja: </label>
+    <select [(ngModel)]="selectedDivisor">
+        <option *ngFor="let d of divisors" [value]="d">{{ d }}</option>
+    </select>
+
+    <div style="margin-top: 1rem;">
+        <button (click)="divide()">Jaa luku</button>
+    </div>
+
+    <p *ngIf="divisionResult !== null">
+        Tulos: {{ numberToDivide }} / {{ selectedDivisor }} = 
+        <strong>{{ divisionResult.toFixed(2) }}</strong>
+    </p>
+</div>

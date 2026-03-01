@@ -1,0 +1,13 @@
+<div>
+    <h2>Angularin sisäänrakennetut pipet</h2>
+
+    <ul>
+        <li><strong>Päivämäärä:</strong> {{ today | date:'dd.MM.yyyy' }}</li>
+
+        <li><strong>Hinta:</strong> {{ amount | currency:'EUR' }}</li>
+
+        <li><strong>Prosenttiosuus:</strong> {{ percent | percent }}</li>
+
+        <li><strong>Viesti:</strong> {{ message | uppercase }}</li>
+    </ul>
+</div>

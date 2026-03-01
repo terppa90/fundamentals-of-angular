@@ -1,0 +1,16 @@
+<div>
+    <h3>Oma Custom Pipe</h3>
+
+    <input type="text" [(ngModel)]="userInput" placeholder="Kirjoita jotain">
+    <button (click)="processText()">Muunna</button>
+
+    <div *ngIf="processedResult">
+        <p><strong>Alkuperäinen: </strong>{{ processedResult }}</p>
+        
+        <p><strong>Muunnettu: </strong> 
+        <span>
+            <strong>{{ processedResult | cleanReverse }}</strong>
+        </span>
+        </p>
+    </div>
+</div>
