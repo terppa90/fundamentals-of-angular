@@ -1,0 +1,72 @@
+<div>
+  <h1 appTextColor="green">This is green!</h1>
+  <h1 appTextColor="red">This is red!</h1>
+</div>
+
+<div>
+  <h1 appHighlightText="32px">Tämä teksti on suuri ja keltaisella pohjalla!</h1>
+
+  <p appHighlightText="20px" bgColor="lightgreen">
+    Tämä on pienempi ja vihreä.
+  </p>
+</div>
+
+<div>
+  <h2>ngIf Demo</h2>
+  
+  <button (click)="toggleImage()">
+    {{ isVisible ? 'Piilota kuva' : 'Näytä kuva' }}
+  </button>
+
+  <hr>
+
+  <div *ngIf="isVisible">
+    <img src="https://angular.io/assets/images/logos/angular/angular.svg" 
+         alt="Angular Logo" 
+         style="width: 200px;">
+  </div>
+  
+  <p *ngIf="!isVisible">Kuva on piilotettu.</p>
+</div>
+
+<h2>Lista (ngFor demo):</h2>
+
+<ul>
+  <li *ngFor="let country of items">
+    {{ country }}
+  </li>
+</ul>
+
+<div>
+  <h2>Navigointi ngSwitchillä</h2>
+
+  <button (click)="setTab('home')">Etusivu</button>
+  <button (click)="setTab('profile')">Profiili</button>
+  <button (click)="setTab('settings')">Asetukset</button>
+  <button (click)="setTab('unknown')">Default</button>
+
+  <hr>
+
+  <div [ngSwitch]="selectedTab">
+    
+    <div *ngSwitchCase="'home'">
+      <h3>Etusivu</h3>
+      <p>Tämä on sovelluksen päänäkymä.</p>
+    </div>
+
+    <div *ngSwitchCase="'profile'">
+      <h3>Profiili</h3>
+      <p>Täällä voit muokata tietojasi.</p>
+    </div>
+
+    <div *ngSwitchCase="'settings'">
+      <h3>Asetukset</h3>
+      <p>Muuta sovelluksen asetuksia täältä.</p>
+    </div>
+
+    <div *ngSwitchDefault>
+      <p>Default</p>
+    </div>
+
+  </div>
+</div>
