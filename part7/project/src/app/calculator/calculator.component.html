@@ -1,0 +1,20 @@
+<div class="calculator">
+    <h2>Calculator</h2>
+  
+    <div class="input-group">
+        <input type="number" [(ngModel)]="num1" placeholder="Num 1">
+        <input type="number" [(ngModel)]="num2" placeholder="Num 2">
+    </div>
+
+    <div class="button-grid">
+        <button (click)="calculate('+')">+</button>
+        <button (click)="calculate('-')">−</button>
+        <button (click)="calculate('*')">×</button>
+        <button (click)="calculate('/')">÷</button>
+    </div>
+
+    <div class="result-display" *ngIf="result !== null">
+        <p>The result is:</p>
+        <h3>{{ result }}</h3>
+    </div>
+</div>

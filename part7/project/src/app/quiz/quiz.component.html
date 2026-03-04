@@ -1,0 +1,61 @@
+<div class="quiz-container">
+    <h2>Knowledge Quiz</h2>
+
+    <!-- Show questions if not submitted -->
+    <div *ngIf="!submitted">
+        <div class="question-card">
+            <p>1. Which framework are you currently using?</p>
+            <select class="quiz-select" [(ngModel)]="userAnswers.q1">
+                <option value="" disabled selected>Choose an option...</option>
+                <option value="React">React</option>
+                <option value="Angular">Angular</option>
+                <option value="Vue">Vue</option>
+            </select>
+        </div>
+
+        <div class="question-card">
+            <p>2. Which language is primarily used with Angular?</p>
+            <select class="quiz-select" [(ngModel)]="userAnswers.q2">
+                <option value="" disabled selected>Choose an option...</option>
+                <option value="Python">Python</option>
+                <option value="TypeScript">TypeScript</option>
+                <option value="C++">C++</option>
+            </select>
+        </div>
+
+        <div class="question-card">
+            <p>3. Who developed Angular?</p>
+            <select class="quiz-select" [(ngModel)]="userAnswers.q3">
+                <option value="" disabled selected>Choose an option...</option>
+                <option value="Meta">Meta</option>
+                <option value="Google">Google</option>
+                <option value="Microsoft">Microsoft</option>
+            </select>
+        </div>
+
+        <button class="btn-submit" (click)="submitQuiz()">Submit Answers</button>
+  </div>
+
+  <!-- Results -->
+    <div *ngIf="submitted" class="results-card">
+        <h3>Quiz Completed!</h3>
+        <div class="score-text">{{ score }} / 3</div>
+    
+        <div class="feedback-list" *ngIf="score !== null && score < 3">
+        <p><strong>Review your answers:</strong></p>
+        <p class="wrong-answer" *ngIf="userAnswers.q1 !== correctAnswers.q1">
+            Q1: Correct answer was <b>{{ correctAnswers.q1 }}</b>
+        </p>
+        <p class="wrong-answer" *ngIf="userAnswers.q2 !== correctAnswers.q2">
+            Q2: Correct answer was <b>{{ correctAnswers.q2 }}</b>
+        </p>
+        <p class="wrong-answer" *ngIf="userAnswers.q3 !== correctAnswers.q3">
+            Q3: Correct answer was <b>{{ correctAnswers.q3 }}</b>
+        </p>
+        </div>
+
+        <p *ngIf="score === 3" style="color: #27ae60; font-weight: bold;">Perfect score! Well done.</p>
+
+        <button class="btn-retry" (click)="submitted = false">Try Again</button>
+    </div>
+</div>

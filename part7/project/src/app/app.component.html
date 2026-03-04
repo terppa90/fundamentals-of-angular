@@ -1,0 +1,21 @@
+<nav class="main-nav">
+  <div class="nav-container">
+    <h1 class="logo">Angular Project</h1>
+    <ul class="nav-links">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a></li>
+      <li><a routerLink="/calculator" routerLinkActive="active">Calculator</a></li>
+      <li><a routerLink="/editor" routerLinkActive="active">Text Editor</a></li>
+      <li><a routerLink="/quiz" routerLinkActive="active">Quiz</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="content-area">
+  <div class="page-card">
+    <router-outlet></router-outlet>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>&copy; 2026 Tero Kaihula | Angular Final Project</p>
+</footer>
